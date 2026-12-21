@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>PUSPANITA Kolej Komuniti Kuantan</title>
+<meta name="claude:search" content="Portal PUSPANITA Kolej Komuniti Kuantan dengan halaman utama, senarai aktiviti, borang pendaftaran ahli, log masuk ahli dan papan pentadbir untuk meluluskan keahlian. Reka bentuk ungu lavender dengan motif bunga orkid. Boleh dipasang sebagai aplikasi (PWA). Juga dikenali sebagai portal persatuan wanita atau sistem keahlian.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5c1c70">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Susun atur: sidebar kiri tetap, kandungan utama + lajur kanan (aktiviti/sertai). Satu tema ungu orkid. */
+  --plum:#5c1c70;        /* utama, butang, tajuk */
+  --plum-deep:#3b0f4a;   /* teks gelap, hero */
+  --orchid:#8f3fa8;      /* aksen */
+  --lavender:#efe1f7;    /* permukaan lembut */
+  --paper:#f8f2fc;       /* latar halaman */
+  --ink:#2a1633;         /* teks */
+  --muted:#6f5a7a;       /* teks sekunder */
+  --line:#e3d2ee;
+  --gold:#e0a93b;
+  --ok:#1f7a4d; --ok-bg:#dff3e7;
+  --warn:#8a5a00; --warn-bg:#fdf0cf;
+  --bad:#a4262c; --bad-bg:#fbe0e1;
+  --f-display:"Playfair Display",Georgia,serif;
+  --f-body:"Poppins","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:var(--f-body);background:var(--paper);color:var(--ink);font-size:15px;line-height:1.55;
+  background-image:radial-gradient(900px 500px at 0% 100%,rgba(143,63,168,.10),transparent 60%),radial-gradient(700px 400px at 100% 0%,rgba(143,63,168,.08),transparent 60%);
+  background-attachment:fixed}
+h1,h2,h3{margin:0;text-wrap:balance}
+a{color:var(--plum)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.ic{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.flower{fill:currentColor;stroke:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;padding:22px 16px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(180deg,#fbf6fe,#f1e5f8);border-right:1px solid var(--line);overflow:hidden}
+.brand{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;margin-bottom:16px;text-decoration:none;color:var(--plum)}
+.brand .flower-lg{width:56px;height:56px;color:var(--orchid)}
+.brand b{font-family:var(--f-display);font-size:26px;letter-spacing:.02em;line-height:1.1;color:var(--plum)}
+.brand span{font-size:12.5px;color:var(--ink);line-height:1.25}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav a{display:flex;align-items:center;gap:12px;padding:11px 16px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:500}
+.nav a:hover{background:rgba(143,63,168,.10)}
+.nav a[aria-current="page"]{background:linear-gradient(135deg,var(--orchid),var(--plum));color:#fff;box-shadow:0 6px 14px rgba(92,28,112,.25)}
+.side .deco{position:absolute;left:-30px;bottom:-30px;width:230px;height:230px;color:var(--orchid);opacity:.16;pointer-events:none}
+
+.main{padding:18px 28px 48px;min-width:0}
+.top{display:flex;align-items:center;gap:18px;margin-bottom:20px;flex-wrap:wrap}
+.top h1{font-family:var(--f-body);font-size:24px;font-weight:700;color:var(--plum);display:flex;align-items:center;gap:12px;white-space:nowrap}
+.top h1 small{font-weight:600;font-size:21px;color:var(--plum);padding-left:12px;border-left:2px solid var(--plum)}
+.top h1 .flower-sm{width:44px;height:44px;color:var(--orchid)}
+.search{flex:1;min-width:200px;max-width:440px;margin-left:auto;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:0 16px;height:44px;color:var(--muted)}
+.search input{flex:1;border:0;outline:0;background:none;font:inherit;color:var(--ink);min-width:0}
+.search:focus-within{border-color:var(--orchid);box-shadow:0 0 0 3px rgba(143,63,168,.18)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:11px 22px;font-weight:600;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--orchid),var(--plum));box-shadow:0 6px 14px rgba(92,28,112,.25);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 9px 18px rgba(92,28,112,.3)}
+.btn.light{background:#fff;color:var(--plum);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.btn.ghost{background:#fff;color:var(--plum);border:1px solid var(--line);box-shadow:none}
+.btn.sm{padding:7px 14px;font-size:13px}
+.btn.danger{background:var(--bad);box-shadow:none}
+.btn[disabled]{opacity:.6;cursor:progress}
+
+.demo-note{display:flex;gap:10px;align-items:flex-start;background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:18px}
+
+.home{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:22px;min-width:0}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:44px 40px;min-height:330px;color:#fff;background:radial-gradient(600px 300px at 80% 20%,rgba(255,255,255,.18),transparent 60%),linear-gradient(120deg,#4b1460 0%,#6e2a86 55%,#8f3fa8 100%);display:flex;flex-direction:column;justify-content:center}
+.hero h2{font-family:var(--f-display);font-style:italic;font-weight:700;font-size:clamp(36px,5vw,56px);line-height:1.08;margin-bottom:14px}
+.hero h2 + .swoosh{width:210px;height:10px;margin:-4px 0 14px}
+.hero p{max-width:370px;margin:0 0 22px;font-size:14.5px;opacity:.95}
+.hero .art{position:absolute;right:-30px;top:-20px;bottom:-20px;width:58%;pointer-events:none}
+.hero .btn{align-self:flex-start;position:relative}
+
+.sec-head{display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#efe0f7,#f6eefb);border-radius:14px;padding:10px 20px}
+.sec-head h2{font-size:24px;color:var(--plum);font-weight:700;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.sec-head .flower-sm{width:40px;height:40px;color:var(--orchid)}
+.sec-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--orchid),transparent)}
+.sec-head a{font-weight:600;font-size:14px;text-decoration:none;display:flex;align-items:center;gap:4px;white-space:nowrap}
+
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(92,28,112,.10);border:1px solid #f0e3f7;display:flex;flex-direction:column}
+.card .art{aspect-ratio:16/9}
+.card .cap{display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:600;color:var(--plum-deep)}
+.card .cap .ic{color:var(--orchid);width:1.5em;height:1.5em}
+
+.art{position:relative;overflow:hidden;color:#fff;display:grid;place-items:center}
+.art svg.big{position:absolute;width:75%;right:-12%;bottom:-30%;opacity:.28}
+.art .ic.glyph{width:44px;height:44px;stroke-width:1.4;position:relative}
+.art.k-Bengkel{background:linear-gradient(135deg,#a34fbd,#5c1c70)}
+.art.k-Program{background:linear-gradient(135deg,#c07ad1,#6e2a86)}
+.art.k-Santapan{background:linear-gradient(135deg,#8f3fa8,#3b0f4a)}
+.art.k-Kesihatan{background:linear-gradient(135deg,#b56ccb,#7a2f93)}
+
+.panel{background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 6px 18px rgba(92,28,112,.08)}
+.panel > h2{font-size:22px;color:var(--plum);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ev{display:grid;grid-template-columns:92px 1fr auto;gap:12px;align-items:center;padding:8px;background:#fff;border:1px solid #f0e3f7;border-radius:14px;text-decoration:none;color:inherit}
+.ev + .ev{margin-top:12px}
+.ev .art{width:92px;height:84px;border-radius:10px}
+.ev .art .ic.glyph{width:30px;height:30px}
+.ev .d{font-size:12.5px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.ev b{display:block;font-size:15.5px;color:var(--plum-deep);line-height:1.25;margin:2px 0}
+.ev .l{font-size:12.5px;display:flex;gap:6px;align-items:center}
+.ev:hover{box-shadow:0 6px 16px rgba(92,28,112,.14)}
+.join{position:relative;overflow:hidden;background:linear-gradient(135deg,#f6e9fb,#ecd6f6);border-radius:18px;padding:22px}
+.join h2{font-size:23px;color:var(--plum);display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.join p{margin:0 0 16px;max-width:230px;font-size:14px}
+.join .art-f{position:absolute;right:-24px;bottom:-30px;width:170px;color:var(--orchid);opacity:.35}
+
+.voices{display:grid;grid-template-columns:150px repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.voices > h2{font-size:22px;color:var(--plum);display:flex;align-items:center;gap:8px;padding-top:14px;flex-wrap:wrap}
+.quote{background:#fff;border:1px solid #f0e3f7;border-radius:16px;padding:14px;box-shadow:0 6px 18px rgba(92,28,112,.08)}
+.quote header{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--orchid),var(--plum));color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.quote header b{display:block;font-size:13.5px;color:var(--plum-deep);line-height:1.2}
+.quote header small{color:var(--muted);font-size:12px}
+.quote .meta{margin-left:auto;display:flex;gap:10px;font-size:12.5px;color:var(--plum);font-weight:600;align-items:center}
+.quote .meta span{display:flex;gap:4px;align-items:center}
+.quote .meta .ic{width:1.1em;height:1.1em}
+.quote p{margin:0;font-size:13.5px}
+
+.page{max-width:900px}
+.page h2.t{font-size:30px;color:var(--plum);margin-bottom:6px}
+.page .lead{color:var(--muted);margin:0 0 20px}
+.list{display:flex;flex-direction:column;gap:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:13.5px;color:var(--plum);font-weight:500}
+.chip[aria-pressed="true"]{background:var(--plum);color:#fff;border-color:var(--plum)}
+.ann{background:#fff;border:1px solid #f0e3f7;border-radius:14px;padding:16px 18px}
+.ann small{color:var(--muted)}
+.ann h3{font-size:17px;color:var(--plum-deep);margin:2px 0 4px}
+.ann p{margin:0}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.gallery figure{margin:0;border-radius:14px;overflow:hidden;background:#fff;border:1px solid #f0e3f7}
+.gallery .art{aspect-ratio:4/3}
+.gallery figcaption{padding:10px 12px;font-size:13.5px;font-weight:500}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0 22px;padding:0;list-style:none}
+.steps li{counter-increment:s;background:#fff;border:1px solid #f0e3f7;border-radius:14px;padding:16px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--plum);color:#fff;font-weight:700;margin-bottom:8px}
+.steps b{display:block;color:var(--plum-deep)}
+
+.formcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 10px 28px rgba(92,28,112,.10);max-width:720px}
+.formcard.narrow{max-width:440px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.fgrid .full{grid-column:1/-1}
+label.l,.legend{display:block;font-weight:600;font-size:13.5px;color:var(--plum-deep);margin-bottom:5px}
+.in{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font:inherit;background:#fdfaff;color:var(--ink)}
+.in:focus{outline:0;border-color:var(--orchid);box-shadow:0 0 0 3px rgba(143,63,168,.18)}
+.in[aria-invalid="true"]{border-color:var(--bad)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+.checks{display:flex;gap:8px 16px;flex-wrap:wrap}
+.checks label{display:flex;gap:8px;align-items:center;font-size:14px}
+.checks input,.consent input{accent-color:var(--plum);width:18px;height:18px}
+.consent{display:flex;gap:10px;align-items:flex-start;background:var(--lavender);border-radius:12px;padding:12px 14px;font-size:13px}
+.consent input{margin-top:2px;flex:none}
+.err{background:var(--bad-bg);color:var(--bad);padding:10px 14px;border-radius:10px;font-size:14px;margin-bottom:14px}
+.okbox{background:var(--ok-bg);color:var(--ok);padding:16px 18px;border-radius:14px}
+.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+
+.pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12.5px;font-weight:600}
+.pill.menunggu{background:var(--warn-bg);color:var(--warn)}
+.pill.diluluskan{background:var(--ok-bg);color:var(--ok)}
+.pill.ditolak{background:var(--bad-bg);color:var(--bad)}
+.kad{position:relative;overflow:hidden;color:#fff;border-radius:20px;padding:24px;max-width:430px;background:radial-gradient(400px 200px at 90% 0%,rgba(255,255,255,.2),transparent 60%),linear-gradient(130deg,#4b1460,#8f3fa8);box-shadow:0 14px 30px rgba(92,28,112,.3)}
+.kad .flower-sm{position:absolute;right:-18px;top:-18px;width:130px;height:130px;opacity:.22}
+.kad small{opacity:.85;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.kad h3{font-family:var(--f-display);font-size:26px;margin:2px 0 14px;font-weight:700}
+.kad dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:14px}
+.kad dt{opacity:.8}.kad dd{margin:0;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:20px}
+.stat{background:#fff;border:1px solid #f0e3f7;border-radius:16px;padding:14px 18px;border-left:5px solid var(--orchid)}
+.stat b{font-size:30px;color:var(--plum-deep);display:block;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:13px}
+.stat.m{border-left-color:var(--gold)}.stat.o{border-left-color:var(--ok)}.stat.x{border-left-color:var(--bad)}
+.twrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+th{background:var(--lavender);color:var(--plum-deep);text-align:left;padding:10px 12px;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+td{padding:10px 12px;border-top:1px solid #f0e3f7;vertical-align:middle}
+td .rowact{display:flex;gap:6px;flex-wrap:wrap}
+td small{color:var(--muted);display:block}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.toolbar .in{max-width:280px}
+
+.modal{position:fixed;inset:0;background:rgba(42,22,51,.55);display:grid;place-items:center;padding:16px;z-index:50}
+.modal > div{background:#fff;border-radius:18px;padding:24px;max-width:420px;width:100%}
+.modal h3{color:var(--plum);margin-bottom:8px;font-size:20px}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--plum-deep);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:60;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.foot{margin-top:30px;color:var(--muted);font-size:12.5px;text-align:center}
+
+@media (max-width:1180px){.home{grid-template-columns:1fr}.voices{grid-template-columns:repeat(3,minmax(0,1fr))}.voices > h2{grid-column:1/-1;padding-top:0}}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  .side{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;padding:6px 8px;z-index:40;border-right:0;border-top:1px solid var(--line);background:#fbf6fe}
+  .side .brand,.side .deco{display:none}
+  .nav{flex-direction:row;width:100%;justify-content:space-around}
+  .nav a{flex-direction:column;gap:2px;padding:6px 10px;font-size:11.5px;border-radius:10px}
+  .main{padding:14px 16px 100px}
+  .top h1{font-size:19px}.top h1 small{font-size:16px}.top h1 .flower-sm{width:34px;height:34px}
+  .search{order:3;max-width:none;flex-basis:100%;margin-left:0}
+  .top .btn{margin-left:auto}
+  .hero{padding:30px 22px;min-height:300px}.hero .art{opacity:.5;width:80%}
+  .cards{grid-template-columns:1fr 1fr}
+  .voices{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr}
+}
+@media (max-width:520px){.cards{grid-template-columns:1fr}.top h1 small{display:none}.ev{grid-template-columns:72px 1fr auto}.ev .art{width:72px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="flower" viewBox="-60 -60 120 120"><g fill="currentColor" fill-opacity=".9"><ellipse cx="0" cy="-30" rx="15" ry="30"/><ellipse cx="0" cy="-30" rx="15" ry="30" transform="rotate(72)"/><ellipse cx="0" cy="-30" rx="15" ry="30" transform="rotate(144)"/><ellipse cx="0" cy="-30" rx="15" ry="30" transform="rotate(216)"/><ellipse cx="0" cy="-30" rx="15" ry="30" transform="rotate(288)"/></g><circle r="7" fill="#e0a93b"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M12 14h2M8 17h2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3.2-6 6.5-6s6 2 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 1.7 4.5 5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M3 17l5-5 4 4 3-3 6 6"/></symbol>
+    <symbol id="i-mega" viewBox="0 0 24 24"><path d="M3 10v4h3l9 5V5L6 10z"/><path d="M18 9a4 4 0 0 1 0 6M7 15l1 5h3l-1-4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.2-7 8-7s7 2.5 8 7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2-.6-1.2.2-2.5 1.6-2.5H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="8" r="1"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M2 12l4-3 4 1 4-2 4 2 4 3-5 5-3-2-3 2z"/><path d="M6 9v7M18 10v6"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M7 3v6a2 2 0 0 0 2 2v10M7 3v5M11 3v5M9 3v8M17 3c-2 2-2.5 5-2.5 8H17v10"/></symbol>
+    <symbol id="i-run" viewBox="0 0 24 24"><circle cx="14" cy="4.5" r="2"/><path d="M5 12l4-3 3 1 2 3 4 1M9 9l-1 5-3 5M12 14l2 3 0 4"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M16 8l4 4-4 4M20 12H9"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <aside class="side" aria-label="Menu utama">
+    <a class="brand" href="#utama" aria-label="PUSPANITA Kolej Komuniti Kuantan, ke halaman utama">
+      <svg class="ic flower flower-lg" viewBox="0 0 120 120"><use href="#flower"/></svg>
+      <b>PUSPANITA</b><span>Kolej Komuniti<br>Kuantan</span>
+    </a>
+    <nav class="nav" id="nav"></nav>
+    <svg class="deco flower" viewBox="0 0 120 120" aria-hidden="true"><use href="#flower"/></svg>
+  </aside>
+  <main class="main">
+    <header class="top">
+      <h1><svg class="flower flower-sm" viewBox="0 0 120 120" aria-hidden="true"><use href="#flower"/></svg>PUSPANITA <small>Kolej Komuniti Kuantan</small></h1>
+      <form class="search" id="searchForm" role="search">
+        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+        <label class="sr" for="q">Cari</label>
+        <input id="q" type="search" placeholder="Cari aktiviti, berita atau maklumat..." autocomplete="off">
+      </form>
+      <span id="authSlot"></span>
+    </header>
+    <div id="demoNote"></div>
+    <div id="view"></div>
+    <p class="foot">PUSPANITA Kolej Komuniti Kuantan. Data peribadi ahli dilindungi mengikut Akta Perlindungan Data Peribadi 2010.</p>
+  </main>
+</div>
+<div id="layer"></div>
+
+<script>
+/* =========================================================
+   KONFIGURASI
+   API_URL kosong = mod demo (data disimpan dalam pelayar ini sahaja, TIDAK selamat untuk data sebenar).
+   Untuk penggunaan sebenar: deploy Code.gs sebagai Web App dan letak URL /exec di sini.
+   ========================================================= */
+const CONFIG = { API_URL: "" };
+
+/* ---------- Kandungan (contoh, boleh diubah) ---------- */
+const KATEGORI = ['Pensyarah','Kakitangan Sokongan','Isteri Kakitangan','Pesara / Alumni','Lain-lain'];
+const MINAT = ['Bengkel Kreativiti','Program Kebajikan','Santapan Wanita','Kesihatan'];
+const KAT_ART = {'Bengkel Kreativiti':['k-Bengkel','palette'],'Program Kebajikan':['k-Program','hand'],'Santapan Wanita':['k-Santapan','cup'],'Kesihatan':['k-Kesihatan','run']};
+const AKTIVITI = [
+  {id:'a1',tajuk:'Senam Sihat PUSPANITA',tarikh:'2027-02-10',tempat:'Dataran Kolej Komuniti Kuantan',kat:'Kesihatan'},
+  {id:'a2',tajuk:'Kelas Ikatan Bunga Elegan',tarikh:'2027-02-24',tempat:'Bilik Aktiviti, KK Kuantan',kat:'Bengkel Kreativiti'},
+  {id:'a3',tajuk:'Program Sumbangan Bakul Kasih',tarikh:'2027-03-13',tempat:'Dewan Serbaguna, KK Kuantan',kat:'Program Kebajikan'},
+  {id:'a4',tajuk:'Santapan Hari Wanita',tarikh:'2027-03-08',tempat:'Kafeteria Pelajar, KK Kuantan',kat:'Santapan Wanita'},
+  {id:'a5',tajuk:'Bengkel Lukisan Batik Kontemporari',tarikh:'2027-04-14',tempat:'Studio Seni, KK Kuantan',kat:'Bengkel Kreativiti'},
+  {id:'a6',tajuk:'Jalan Santai Bersama Keluarga',tarikh:'2027-04-25',tempat:'Taman Tasik Kuantan',kat:'Kesihatan'}
+];
+const HEBAHAN = [
+  {tarikh:'2026-12-15',tajuk:'Pendaftaran ahli baharu dibuka',isi:'Semua warga wanita Kolej Komuniti Kuantan dijemput mendaftar sebagai ahli PUSPANITA melalui portal ini.'},
+  {tarikh:'2026-12-01',tajuk:'Takwim aktiviti 2027 diumumkan',isi:'Senarai aktiviti separuh pertama 2027 sudah boleh dilihat di halaman Aktiviti.'},
+  {tarikh:'2026-11-20',tajuk:'Terima kasih kepada semua penyumbang',isi:'Program kebajikan tahun ini berjaya disempurnakan hasil sumbangan dan tenaga sukarelawan ahli.'}
+];
+const SUARA = [
+  {n:'Pn. Norazlina',s:'Ahli PUSPANITA',h:38,c:6,t:'Aktiviti PUSPANITA sangat bermakna. Dapat belajar kemahiran baharu, eratkan silaturahim dan rasa lebih bersemangat!'},
+  {n:'Cik Siti Hajar',s:'Ahli PUSPANITA',h:52,c:9,t:'Program kebajikan anjuran PUSPANITA mengajar kita erti prihatin dan berkongsi kegembiraan dengan masyarakat.'},
+  {n:'Pn. Zainab',s:'Ahli PUSPANITA',h:46,c:7,t:'Suka sangat dengan pelbagai aktiviti PUSPANITA. Bukan sahaja bermanfaat, malah mewujudkan suasana kerja yang lebih harmoni.'}
+];
+
+/* ---------- Pembantu ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function h(tag, props, ...kids){
+  const e = document.createElement(tag);
+  for (const [k,v] of Object.entries(props||{})){
+    if (k==='class') e.className=v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (v===true) e.setAttribute(k,'');
+    else if (v!==false && v!=null) e.setAttribute(k,v);
+  }
+  for (const c of kids.flat(9)){ if (c==null||c===false) continue; e.append(c.nodeType ? c : document.createTextNode(String(c))); }
+  return e;
+}
+const html = s => { const t=document.createElement('template'); t.innerHTML=s.trim(); return t.content.firstElementChild; };
+const ic = (n, cls='') => html(`<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`);
+const flowerSvg = (cls) => html(`<svg class="flower ${cls}" viewBox="0 0 120 120" aria-hidden="true"><use href="#flower"/></svg>`);
+const fmtDate = (d, long) => new Intl.DateTimeFormat('ms-MY', long ? {weekday:'long',day:'numeric',month:'long',year:'numeric'} : {day:'numeric',month:'short',year:'numeric',weekday:'short'}).format(new Date(d+'T12:00:00'));
+function toast(msg){ const t=h('div',{class:'toast',role:'status'},msg); document.body.append(t); setTimeout(()=>t.remove(),2800); }
+function confirmBox(title, text, okLabel){
+  return new Promise(res=>{
+    const close = v => { $('#layer').replaceChildren(); res(v); };
+    $('#layer').replaceChildren(h('div',{class:'modal',role:'dialog','aria-modal':'true'},
+      h('div',null,h('h3',null,title),h('p',null,text),
+        h('div',{class:'actions'},h('button',{class:'btn danger',onclick:()=>close(true)},okLabel),h('button',{class:'btn ghost',onclick:()=>close(false)},'Batal')))));
+  });
+}
+function art(kat, glyphOnly){
+  const [cls, g] = KAT_ART[kat] || KAT_ART['Bengkel Kreativiti'];
+  return h('div',{class:'art '+cls}, flowerSvg('big'), ic(g,'glyph'));
+}
+
+/* ---------- Mod demo (simulasi pelayan dalam pelayar) ---------- */
+const Store = (() => {
+  const K='puspanita.demo.v1'; let mem=null;
+  return {
+    load(){ try{ const r=localStorage.getItem(K); if(r) return JSON.parse(r); }catch(e){} return mem || {users:[],sessions:{}}; },
+    save(d){ mem=d; try{ localStorage.setItem(K, JSON.stringify(d)); }catch(e){} }
+  };
+})();
+const hex = b => [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const rnd = n => hex(crypto.getRandomValues(new Uint8Array(n)));
+async function hashPw(pw, salt){
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+  return hex(await crypto.subtle.deriveBits({name:'PBKDF2', salt:new TextEncoder().encode(salt), iterations:120000, hash:'SHA-256'}, k, 256));
+}
+function validateReg(b){
+  const nama=String(b.nama||'').trim(), emel=String(b.emel||'').trim().toLowerCase(), tel=String(b.telefon||'').replace(/[\s-]/g,'');
+  if (nama.length<3 || nama.length>100) return 'Masukkan nama penuh (3 hingga 100 aksara).';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emel)) return 'Format e-mel tidak sah.';
+  if (!/^(\+?60|0)1\d{8,9}$/.test(tel)) return 'No. telefon mudah alih tidak sah. Contoh: 012-3456789.';
+  if (!KATEGORI.includes(b.kategori)) return 'Pilih kategori keahlian.';
+  if (String(b.password||'').length<8) return 'Kata laluan mesti sekurang-kurangnya 8 aksara.';
+  if (b.pdpa!==true) return 'Anda perlu bersetuju dengan notis PDPA untuk mendaftar.';
+  return null;
+}
+const pubUser = u => { const {salt,hash,...r} = u; return r; };
+const loginTries = {};
+const Demo = {
+  async status(){ return {hasAdmin: Store.load().users.some(u=>u.role==='admin'), demo:true}; },
+  async setupAdmin(b){
+    const d=Store.load(); if (d.users.some(u=>u.role==='admin')) throw new Error('Pentadbir sudah wujud.');
+    const emel=String(b.emel||'').trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emel)) throw new Error('Format e-mel tidak sah.');
+    if (String(b.pw||'').length<10) throw new Error('Kata laluan pentadbir minimum 10 aksara.');
+    const salt=rnd(16);
+    d.users.push({id:'ADMIN-1',nama:String(b.nama||'Pentadbir').trim()||'Pentadbir',emel,telefon:'',kategori:'Lain-lain',nostaf:'',minat:[],status:'diluluskan',role:'admin',tarikh:new Date().toISOString(),salt,hash:await hashPw(b.pw,salt)});
+    Store.save(d); return {};
+  },
+  async register(b){
+    const e=validateReg(b); if(e) throw new Error(e);
+    const d=Store.load(), emel=b.emel.trim().toLowerCase();
+    if (d.users.some(u=>u.emel===emel)) throw new Error('E-mel ini sudah didaftarkan.');
+    const salt=rnd(16), id='PNK-'+String(d.users.filter(u=>u.role==='ahli').length+1).padStart(4,'0');
+    d.users.push({id,nama:b.nama.trim(),emel,telefon:b.telefon.replace(/[\s-]/g,''),kategori:b.kategori,nostaf:String(b.nostaf||'').trim().slice(0,30),minat:(b.minat||[]).filter(m=>MINAT.includes(m)),status:'menunggu',role:'ahli',tarikh:new Date().toISOString(),pdpa:new Date().toISOString(),salt,hash:await hashPw(b.password,salt)});
+    Store.save(d); return {id};
+  },
+  async login(b){
+    const emel=String(b.emel||'').trim().toLowerCase(), now=Date.now();
+    const t=(loginTries[emel]=(loginTries[emel]||[]).filter(x=>now-x<300000));
+    if (t.length>=8) throw new Error('Terlalu banyak percubaan. Cuba lagi selepas 5 minit.');
+    t.push(now);
+    const d=Store.load(), u=d.users.find(x=>x.emel===emel);
+    if (!u || await hashPw(String(b.pw||''), u.salt)!==u.hash) throw new Error('E-mel atau kata laluan salah.');
+    const token=rnd(24); d.sessions[token]={id:u.id,role:u.role,exp:now+6*3600e3};
+    for (const k in d.sessions) if (d.sessions[k].exp<now) delete d.sessions[k];
+    Store.save(d); return {token,user:pubUser(u)};
+  },
+  _auth(b,roles){
+    const d=Store.load(), s=d.sessions[b.token];
+    if (!s || s.exp<Date.now()) throw new Error('Sesi tamat. Sila log masuk semula.');
+    if (roles && !roles.includes(s.role)) throw new Error('Tiada kebenaran.');
+    return {d,s};
+  },
+  async me(b){ const {d,s}=Demo._auth(b); const u=d.users.find(x=>x.id===s.id); if(!u) throw new Error('Akaun tidak dijumpai.'); return {user:pubUser(u)}; },
+  async logout(b){ const d=Store.load(); delete d.sessions[b.token]; Store.save(d); return {}; },
+  async list(b){ const {d}=Demo._auth(b,['admin']); return {users:d.users.map(pubUser)}; },
+  async setStatus(b){
+    const {d}=Demo._auth(b,['admin']); const u=d.users.find(x=>x.id===b.id);
+    if(!u) throw new Error('Ahli tidak dijumpai.'); if(!['menunggu','diluluskan','ditolak'].includes(b.status)) throw new Error('Status tidak sah.');
+    u.status=b.status; Store.save(d); return {};
+  },
+  async remove(b){
+    const {d}=Demo._auth(b,['admin']); const u=d.users.find(x=>x.id===b.id);
+    if(!u) throw new Error('Ahli tidak dijumpai.'); if(u.role==='admin') throw new Error('Akaun pentadbir tidak boleh dipadam.');
+    d.users=d.users.filter(x=>x!==u); Store.save(d); return {};
+  }
+};
+async function api(action, body={}){
+  if (!CONFIG.API_URL) return Demo[action](body);
+  let r;
+  try { r = await fetch(CONFIG.API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({...body, action})}); }
+  catch(e){ throw new Error('Tidak dapat menghubungi pelayan. Semak sambungan internet anda.'); }
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || 'Ralat tidak diketahui.');
+  return j.data;
+}
+
+/* ---------- Sesi pelanggan ---------- */
+const S = { token:null, user:null };
+const tokStore = { get(){ try{return sessionStorage.getItem('pk.tok')}catch(e){return S._t||null} }, set(v){ S._t=v; try{ v?sessionStorage.setItem('pk.tok',v):sessionStorage.removeItem('pk.tok') }catch(e){} } };
+async function restoreSession(){
+  const t=tokStore.get(); if(!t) return;
+  try { const r=await api('me',{token:t}); S.token=t; S.user=r.user; } catch(e){ tokStore.set(null); }
+}
+async function doLogout(){
+  try{ await api('logout',{token:S.token}); }catch(e){}
+  S.token=null; S.user=null; tokStore.set(null); go('utama'); renderChrome();
+}
+
+/* ---------- Navigasi ---------- */
+const NAV = [['utama','Utama','home'],['aktiviti','Aktiviti','calendar'],['keahlian','Keahlian','users'],['galeri','Galeri','image'],['hebahan','Hebahan','mega']];
+const go = r => { if (location.hash !== '#'+r) location.hash = r; else route(); };
+function renderChrome(){
+  const cur = location.hash.slice(1) || 'utama';
+  $('#nav').replaceChildren(...NAV.map(([id,label,i]) => h('a',{href:'#'+id,'aria-current':cur===id?'page':null}, ic(i), label)));
+  const slot = $('#authSlot');
+  if (S.user) slot.replaceChildren(h('a',{class:'btn',href:S.user.role==='admin'?'#admin':'#akaun'}, ic('user'), S.user.role==='admin'?'Papan Admin':'Akaun Saya'));
+  else slot.replaceChildren(h('a',{class:'btn',href:'#log-masuk'}, ic('user'), 'Log Masuk Ahli'));
+  $('#demoNote').replaceChildren(CONFIG.API_URL ? '' : h('div',{class:'demo-note'}, ic('shield'), h('span',null,'Mod demo: pendaftaran disimpan dalam pelayar ini sahaja dan tidak dihantar ke mana-mana pelayan. Sambungkan ke Google Sheets (lihat Code.gs) sebelum menerima pendaftaran sebenar.')));
+}
+
+/* ---------- Paparan ---------- */
+function eventRow(a){
+  return h('a',{class:'ev',href:'#aktiviti'}, art(a.kat),
+    h('div',null,h('span',{class:'d'},ic('calendar'),fmtDate(a.tarikh)),h('b',null,a.tajuk),h('span',{class:'l'},ic('pin'),a.tempat)),
+    ic('chev'));
+}
+function viewHome(){
+  const next = AKTIVITI.slice().sort((a,b)=>a.tarikh.localeCompare(b.tarikh)).slice(0,2);
+  const hero = html(`<section class="hero" aria-labelledby="hero-t">
+    <svg class="art flower" viewBox="0 0 400 330" aria-hidden="true" style="color:#fff"><g opacity=".16"><use href="#flower" x="150" y="-20" width="300" height="300"/></g><g opacity=".22"><use href="#flower" x="260" y="150" width="190" height="190"/></g><g opacity=".12"><use href="#flower" x="60" y="190" width="150" height="150"/></g></svg>
+    <h2 id="hero-t">Bersama,<br>Berkembang,<br>Bersinar.</h2>
+    <svg class="swoosh" viewBox="0 0 210 10" aria-hidden="true"><path d="M2 7C50 1 120 1 208 4" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <p>Platform PUSPANITA Kolej Komuniti Kuantan untuk memperkasa wanita, mempererat silaturahim dan menjana impak bersama.</p>
+  </section>`);
+  hero.append(h('a',{class:'btn light',href:'#aktiviti'},'Terokai Aktiviti',ic('chev')));
+  const cats = ['Bengkel Kreativiti','Program Kebajikan','Santapan Wanita'];
+  const icons = {'Bengkel Kreativiti':'palette','Program Kebajikan':'hand','Santapan Wanita':'cup'};
+  const main = h('div',{class:'stack'}, hero,
+    h('div',{class:'sec-head'}, h('h2',null,flowerSvg('flower-sm'),'Aktiviti PUSPANITA'),h('span',{class:'rule'}),h('a',{href:'#aktiviti'},'Lihat Semua Aktiviti',ic('chev'))),
+    h('div',{class:'cards'}, cats.map(c=>h('a',{class:'card',href:'#aktiviti',style:'text-decoration:none;color:inherit'}, art(c), h('div',{class:'cap'},ic(icons[c]),c)))));
+  const aside = h('div',{class:'stack'},
+    h('section',{class:'panel'}, h('h2',null,ic('calendar'),'Aktiviti Akan Datang'), next.map(eventRow)),
+    h('section',{class:'join'}, flowerSvg('art-f'), h('h2',null,ic('users'),'Jom Sertai Komuniti!'),
+      h('p',null,'Jadilah sebahagian daripada PUSPANITA Kolej Komuniti Kuantan. Luaskan jaringan, kembangkan potensi dan bersinar bersama.'),
+      h('a',{class:'btn',href:'#daftar'},'Daftar Ahli',ic('chev'))));
+  const voices = h('section',{class:'voices','aria-labelledby':'sv'}, h('h2',{id:'sv'},ic('chat'),'Suara Ahli'),
+    SUARA.map(s=>h('article',{class:'quote'}, h('header',null,h('span',{class:'avatar'},s.n.split(' ').pop()[0]),h('div',null,h('b',null,s.n),h('small',null,s.s)),
+      h('div',{class:'meta'},h('span',null,ic('heart'),s.h),h('span',null,ic('chat'),s.c))), h('p',null,'\u201C'+s.t+'\u201D'))));
+  return h('div',null,h('div',{class:'home'},main,aside),h('div',{style:'margin-top:26px'},voices));
+}
+function viewAktiviti(){
+  let f='Semua'; const list=h('div',{class:'list'});
+  const chips=h('div',{class:'chips',role:'group','aria-label':'Tapis kategori'});
+  const draw=()=>{
+    chips.replaceChildren(...['Semua',...MINAT].map(c=>h('button',{class:'chip','aria-pressed':String(f===c),onclick:()=>{f=c;draw();}},c)));
+    const items=AKTIVITI.filter(a=>f==='Semua'||a.kat===f).sort((a,b)=>a.tarikh.localeCompare(b.tarikh));
+    list.replaceChildren(...(items.length?items.map(eventRow):[h('p',null,'Tiada aktiviti dalam kategori ini.')]));
+  }; draw();
+  return h('div',{class:'page'},h('h2',{class:'t'},'Aktiviti PUSPANITA'),h('p',{class:'lead'},'Senarai aktiviti akan datang. Ahli berdaftar diberi keutamaan.'),chips,list);
+}
+function viewKeahlian(){
+  return h('div',{class:'page'},h('h2',{class:'t'},'Keahlian PUSPANITA'),
+    h('p',{class:'lead'},'Terbuka kepada warga wanita Kolej Komuniti Kuantan dan ahli keluarga kakitangan. Yuran dan kelayakan terperinci ditetapkan oleh jawatankuasa.'),
+    h('ol',{class:'steps'},
+      h('li',null,h('b',null,'Isi borang'),'Lengkapkan maklumat ringkas dan bersetuju dengan notis PDPA.'),
+      h('li',null,h('b',null,'Semakan jawatankuasa'),'Pentadbir menyemak dan meluluskan permohonan anda.'),
+      h('li',null,h('b',null,'Terima kad ahli'),'Log masuk untuk melihat status dan kad ahli digital.')),
+    h('div',{class:'actions'},h('a',{class:'btn',href:'#daftar'},'Daftar Ahli',ic('chev')),h('a',{class:'btn ghost',href:'#log-masuk'},'Semak status keahlian')));
+}
+function viewGaleri(){
+  const items=[['Senam Sihat 2026','Kesihatan'],['Bengkel Gubahan Bunga','Bengkel Kreativiti'],['Bakul Kasih Ramadan','Program Kebajikan'],['Santapan Hari Wanita','Santapan Wanita'],['Jalan Santai Keluarga','Kesihatan'],['Bengkel Batik','Bengkel Kreativiti']];
+  return h('div',{class:'page',style:'max-width:none'},h('h2',{class:'t'},'Galeri'),h('p',{class:'lead'},'Ruang untuk gambar aktiviti. Gantikan kotak ini dengan foto sebenar apabila tersedia.'),
+    h('div',{class:'gallery'},items.map(([t,k])=>h('figure',null,art(k),h('figcaption',null,t)))));
+}
+function viewHebahan(){
+  return h('div',{class:'page'},h('h2',{class:'t'},'Hebahan'),h('p',{class:'lead'},'Berita dan notis terkini daripada jawatankuasa.'),
+    h('div',{class:'list'},HEBAHAN.map(a=>h('article',{class:'ann'},h('small',null,fmtDate(a.tarikh)),h('h3',null,a.tajuk),h('p',null,a.isi)))));
+}
+function viewCari(q){
+  const t=q.toLowerCase();
+  const a=AKTIVITI.filter(x=>(x.tajuk+' '+x.tempat+' '+x.kat).toLowerCase().includes(t));
+  const b=HEBAHAN.filter(x=>(x.tajuk+' '+x.isi).toLowerCase().includes(t));
+  return h('div',{class:'page'},h('h2',{class:'t'},'Hasil carian'),h('p',{class:'lead'},`${a.length+b.length} hasil untuk \u201C${q}\u201D`),
+    h('div',{class:'list'},a.map(eventRow),b.map(x=>h('article',{class:'ann'},h('small',null,fmtDate(x.tarikh)),h('h3',null,x.tajuk),h('p',null,x.isi))),
+      a.length+b.length===0 && h('p',null,'Tiada hasil. Cuba kata kunci lain.')));
+}
+
+/* Daftar */
+let draft = {minat:[]};
+function viewDaftar(){
+  const D = draft;
+  const field = (id,label,input,hint,full) => h('div',{class:full?'full':''},h('label',{class:'l',for:id},label),input,hint&&h('div',{class:'hint'},hint));
+  const err = h('div',{class:'err',role:'alert',hidden:true});
+  const mk = (id,type,key,extra={}) => h('input',{class:'in',id,type,value:D[key]||'',autocomplete:extra.ac||'off',maxlength:extra.max||120,required:extra.req!==false,placeholder:extra.ph||null,inputmode:extra.im||null,
+    oninput:e=>{D[key]=e.target.value;snap();}});
+  const kat = h('select',{class:'in',id:'f-kat',required:true,onchange:e=>{D.kategori=e.target.value;snap();}},h('option',{value:''},'Pilih kategori'),KATEGORI.map(k=>h('option',{value:k,selected:D.kategori===k},k)));
+  const minat = h('div',{class:'checks'},MINAT.map((m,i)=>h('label',null,h('input',{type:'checkbox',id:'f-m'+i,checked:(D.minat||[]).includes(m),onchange:e=>{D.minat=e.target.checked?[...(D.minat||[]),m]:(D.minat||[]).filter(x=>x!==m);snap();}}),m)));
+  const pw=h('input',{class:'in',id:'f-pw',type:'password',autocomplete:'new-password',required:true,minlength:8,maxlength:100});
+  const pw2=h('input',{class:'in',id:'f-pw2',type:'password',autocomplete:'new-password',required:true,maxlength:100});
+  const consent=h('input',{type:'checkbox',id:'f-pdpa',checked:!!D.pdpa,onchange:e=>{D.pdpa=e.target.checked;snap();}});
+  const btn=h('button',{class:'btn',type:'submit'},'Hantar Pendaftaran');
+  const form=h('form',{class:'formcard',novalidate:true,onsubmit:async e=>{
+    e.preventDefault(); err.hidden=true;
+    const body={nama:D.nama,emel:D.emel,telefon:D.telefon,kategori:D.kategori,nostaf:D.nostaf,minat:D.minat||[],password:pw.value,pdpa:!!D.pdpa};
+    let m=validateReg(body); if(!m && pw.value!==pw2.value) m='Pengesahan kata laluan tidak sepadan.';
+    if(m){err.textContent=m;err.hidden=false;err.scrollIntoView({block:'center'});return;}
+    btn.disabled=true; btn.textContent='Menghantar...';
+    try{ const r=await api('register',body); draft={minat:[]}; snap(); view().replaceChildren(doneView(r.id,body.nama)); window.scrollTo(0,0); }
+    catch(x){ err.textContent=x.message; err.hidden=false; btn.disabled=false; btn.textContent='Hantar Pendaftaran'; }
+  }},
+    h('h2',{class:'t',style:'font-size:26px;color:var(--plum);margin-bottom:4px'},'Daftar Ahli PUSPANITA'),
+    h('p',{class:'lead',style:'margin-bottom:18px'},'Ambil masa kurang tiga minit. Kami hanya minta maklumat yang perlu.'),
+    err,
+    h('div',{class:'fgrid'},
+      field('f-nama','Nama penuh',mk('f-nama','text','nama',{ac:'name',max:100}),null,true),
+      field('f-emel','E-mel',mk('f-emel','email','emel',{ac:'email'})),
+      field('f-tel','No. telefon mudah alih',mk('f-tel','tel','telefon',{ac:'tel',ph:'012-3456789',im:'tel',max:16})),
+      field('f-kat','Kategori keahlian',kat),
+      field('f-nostaf','No. pekerja (pilihan)',mk('f-nostaf','text','nostaf',{req:false,max:30}),'Kami tidak meminta No. Kad Pengenalan.'),
+      field('',"Aktiviti yang diminati",minat,null,true),
+      field('f-pw','Kata laluan',pw,'Minimum 8 aksara.'),
+      field('f-pw2','Sahkan kata laluan',pw2),
+      h('div',{class:'full consent'},consent,h('label',{for:'f-pdpa'},'Saya bersetuju data saya (nama, e-mel, telefon, kategori, No. pekerja dan minat) dikumpul oleh jawatankuasa PUSPANITA KK Kuantan untuk pengurusan keahlian dan makluman aktiviti. Data disimpan selagi saya kekal ahli dan dipadam dalam 12 bulan selepas keahlian tamat. Hanya pentadbir boleh melihatnya. Saya boleh minta semakan atau pemadaman bila-bila masa.'))),
+    h('div',{class:'actions'},btn,h('a',{href:'#log-masuk'},'Sudah mendaftar? Log masuk')));
+  return form;
+}
+const snap = () => { try{ window.claude?.hot?.snapshot(()=>({draft:{...draft,pdpa:!!draft.pdpa}})); }catch(e){} };
+function doneView(id,nama){
+  return h('div',{class:'formcard'},h('div',{class:'okbox'},h('h3',{style:'margin-bottom:6px'},'Pendaftaran diterima'),
+    h('p',{style:'margin:0 0 6px'},`Terima kasih, ${nama}. No. ahli anda ialah `,h('b',null,id),'.'),
+    h('p',{style:'margin:0'},'Status anda ialah Menunggu semakan. Log masuk dengan e-mel dan kata laluan untuk melihat status dan kad ahli.')),
+    h('div',{class:'actions'},h('a',{class:'btn',href:'#log-masuk'},'Log Masuk'),h('a',{class:'btn ghost',href:'#utama'},'Ke halaman utama')));
+}
+
+/* Log masuk */
+async function viewLogin(){
+  const st = await api('status').catch(()=>({hasAdmin:true}));
+  const err=h('div',{class:'err',role:'alert',hidden:true});
+  const showErr=m=>{err.textContent=m;err.hidden=false;};
+  const afterLogin=r=>{S.token=r.token;S.user=r.user;tokStore.set(r.token);renderChrome();go(r.user.role==='admin'?'admin':'akaun');};
+  if (st.demo && !st.hasAdmin){
+    const f=h('form',{class:'formcard narrow',onsubmit:async e=>{e.preventDefault();err.hidden=true;
+      try{ await api('setupAdmin',{nama:$('#s-nama').value,emel:$('#s-emel').value,pw:$('#s-pw').value}); afterLogin(await api('login',{emel:$('#s-emel').value,pw:$('#s-pw').value})); }catch(x){showErr(x.message);} }},
+      h('h2',{class:'t',style:'font-size:24px;color:var(--plum);margin-bottom:4px'},'Sediakan akaun pentadbir'),
+      h('p',{class:'lead',style:'margin-bottom:14px'},'Langkah sekali sahaja untuk mod demo. Tiada kata laluan lalai wujud.'),err,
+      h('div',{class:'fgrid'},
+        h('div',{class:'full'},h('label',{class:'l',for:'s-nama'},'Nama'),h('input',{class:'in',id:'s-nama',required:true,autocomplete:'name'})),
+        h('div',{class:'full'},h('label',{class:'l',for:'s-emel'},'E-mel'),h('input',{class:'in',id:'s-emel',type:'email',required:true,autocomplete:'email'})),
+        h('div',{class:'full'},h('label',{class:'l',for:'s-pw'},'Kata laluan (min 10 aksara)'),h('input',{class:'in',id:'s-pw',type:'password',required:true,minlength:10,autocomplete:'new-password'}))),
+      h('div',{class:'actions'},h('button',{class:'btn',type:'submit'},'Cipta pentadbir')),
+      h('p',{class:'hint',style:'margin-top:16px'},'Ahli biasa log masuk selepas pentadbir wujud. ',h('a',{href:'#daftar'},'Daftar ahli baharu')));
+    return f;
+  }
+  const btn=h('button',{class:'btn',type:'submit'},'Log Masuk');
+  return h('form',{class:'formcard narrow',onsubmit:async e=>{e.preventDefault();err.hidden=true;btn.disabled=true;
+    try{ afterLogin(await api('login',{emel:$('#l-emel').value,pw:$('#l-pw').value})); }catch(x){showErr(x.message);btn.disabled=false;} }},
+    h('h2',{class:'t',style:'font-size:26px;color:var(--plum);margin-bottom:14px'},'Log Masuk Ahli'),err,
+    h('div',{class:'fgrid'},
+      h('div',{class:'full'},h('label',{class:'l',for:'l-emel'},'E-mel'),h('input',{class:'in',id:'l-emel',type:'email',required:true,autocomplete:'username'})),
+      h('div',{class:'full'},h('label',{class:'l',for:'l-pw'},'Kata laluan'),h('input',{class:'in',id:'l-pw',type:'password',required:true,autocomplete:'current-password'}))),
+    h('div',{class:'actions'},btn,h('a',{href:'#daftar'},'Belum mendaftar?')),
+    h('p',{class:'hint',style:'margin-top:14px'},'Terlupa kata laluan? Hubungi pentadbir PUSPANITA untuk set semula.'));
+}
+
+/* Akaun ahli */
+function viewAkaun(){
+  const u=S.user, label={menunggu:'Menunggu semakan',diluluskan:'Diluluskan',ditolak:'Ditolak'}[u.status];
+  const msg={menunggu:'Permohonan anda sedang disemak jawatankuasa.',diluluskan:'Tahniah, anda ahli PUSPANITA. Sertai aktiviti di bawah.',ditolak:'Permohonan tidak diluluskan. Hubungi jawatankuasa untuk maklumat lanjut.'}[u.status];
+  return h('div',{class:'page'},h('h2',{class:'t'},'Akaun Saya'),h('p',{class:'lead'},msg),
+    h('div',{class:'kad'},flowerSvg('flower-sm'),h('small',null,'Kad Ahli Digital'),h('h3',null,u.nama),
+      h('dl',null,h('dt',null,'No. ahli'),h('dd',null,u.id),h('dt',null,'Kategori'),h('dd',null,u.kategori),h('dt',null,'E-mel'),h('dd',null,u.emel),h('dt',null,'Status'),h('dd',null,h('span',{class:'pill '+u.status},label)))),
+    h('div',{class:'actions'},h('button',{class:'btn ghost',onclick:doLogout},ic('out'),'Log Keluar')),
+    u.status==='diluluskan' && h('div',{style:'margin-top:26px'},h('h3',{style:'color:var(--plum);margin-bottom:10px'},'Aktiviti akan datang'),h('div',{class:'list'},AKTIVITI.slice().sort((a,b)=>a.tarikh.localeCompare(b.tarikh)).slice(0,3).map(eventRow))));
+}
+
+/* Admin */
+async function viewAdmin(){
+  const wrap=h('div',{class:'page',style:'max-width:none'},h('h2',{class:'t'},'Papan Pentadbir'),h('p',{class:'lead'},'Semak, luluskan atau tolak permohonan keahlian.'));
+  let users; try{ users=(await api('list',{token:S.token})).users.filter(u=>u.role!=='admin'); }
+  catch(x){ wrap.append(h('div',{class:'err'},x.message,' ',h('a',{href:'#log-masuk'},'Log masuk semula'))); return wrap; }
+  let f='semua', q='';
+  const L={menunggu:'Menunggu',diluluskan:'Diluluskan',ditolak:'Ditolak'};
+  const cnt=s=>users.filter(u=>u.status===s).length;
+  const stats=h('div',{class:'cols'},
+    h('div',{class:'stat'},h('b',null,users.length),h('span',null,'Jumlah pendaftaran')),
+    h('div',{class:'stat m'},h('b',null,cnt('menunggu')),h('span',null,'Menunggu semakan')),
+    h('div',{class:'stat o'},h('b',null,cnt('diluluskan')),h('span',null,'Diluluskan')),
+    h('div',{class:'stat x'},h('b',null,cnt('ditolak')),h('span',null,'Ditolak')));
+  const tbody=h('tbody'), chips=h('div',{class:'chips',style:'margin:0'});
+  const rows=()=>users.filter(u=>(f==='semua'||u.status===f)&&(!q||(u.nama+u.emel+u.id+u.nostaf).toLowerCase().includes(q))).sort((a,b)=>b.tarikh.localeCompare(a.tarikh));
+  const setSt=async(u,s)=>{ try{ await api('setStatus',{token:S.token,id:u.id,status:s}); u.status=s; toast(`${u.nama}: ${L[s]}`); drawAll(); }catch(x){toast(x.message);} };
+  const del=async u=>{ if(!await confirmBox('Padam ahli?',`Rekod ${u.nama} (${u.id}) akan dipadam kekal dan tidak boleh dipulihkan.`,'Padam kekal')) return;
+    try{ await api('remove',{token:S.token,id:u.id}); users=users.filter(x=>x!==u); toast('Rekod dipadam'); drawAll(); }catch(x){toast(x.message);} };
+  const drawAll=()=>{
+    stats.children[0].firstChild.textContent=users.length; stats.children[1].firstChild.textContent=cnt('menunggu'); stats.children[2].firstChild.textContent=cnt('diluluskan'); stats.children[3].firstChild.textContent=cnt('ditolak');
+    chips.replaceChildren(...['semua','menunggu','diluluskan','ditolak'].map(s=>h('button',{class:'chip','aria-pressed':String(f===s),onclick:()=>{f=s;drawAll();}},s==='semua'?'Semua':L[s])));
+    const r=rows();
+    tbody.replaceChildren(...(r.length?r.map(u=>h('tr',null,
+      h('td',null,h('b',null,u.id)),
+      h('td',null,u.nama,h('small',null,u.emel)),
+      h('td',null,u.kategori,h('small',null,u.nostaf||'')),
+      h('td',null,u.telefon),
+      h('td',null,(u.minat||[]).join(', ')||'-'),
+      h('td',null,new Date(u.tarikh).toLocaleDateString('ms-MY')),
+      h('td',null,h('span',{class:'pill '+u.status},L[u.status])),
+      h('td',null,h('div',{class:'rowact'},
+        u.status!=='diluluskan'&&h('button',{class:'btn sm',onclick:()=>setSt(u,'diluluskan')},'Lulus'),
+        u.status!=='ditolak'&&h('button',{class:'btn sm ghost',onclick:()=>setSt(u,'ditolak')},'Tolak'),
+        h('button',{class:'btn sm ghost',style:'color:var(--bad)',onclick:()=>del(u),'aria-label':'Padam '+u.nama},'Padam'))))):[h('tr',null,h('td',{colspan:8,style:'text-align:center;color:var(--muted);padding:26px'},users.length?'Tiada rekod sepadan.':'Belum ada pendaftaran.'))]));
+  };
+  const csv=()=>{
+    const cell=v=>{ let s=String(v??''); if(/^[=+\-@\t\r]/.test(s)) s="'"+s; return '"'+s.replace(/"/g,'""')+'"'; };
+    const head=['ID','Nama','E-mel','Telefon','Kategori','No Pekerja','Minat','Status','Tarikh'];
+    return [head,...users.map(u=>[u.id,u.nama,u.emel,u.telefon,u.kategori,u.nostaf,(u.minat||[]).join('; '),u.status,u.tarikh])].map(r=>r.map(cell).join(',')).join('\n');
+  };
+  const search=h('input',{class:'in',id:'adm-q',type:'search',placeholder:'Cari nama, e-mel atau ID',oninput:e=>{q=e.target.value.toLowerCase();drawAll();}});
+  wrap.append(stats,
+    h('div',{class:'toolbar'},search,chips,h('span',{style:'margin-left:auto;display:flex;gap:8px'},
+      h('button',{class:'btn sm ghost',onclick:async()=>{try{await navigator.clipboard.writeText(csv());toast('CSV disalin');}catch(e){toast('Tidak dapat menyalin. Guna butang Muat turun.');}}},'Salin CSV'),
+      h('button',{class:'btn sm',onclick:()=>{const a=h('a',{href:URL.createObjectURL(new Blob(['\ufeff'+csv()],{type:'text/csv'})),download:'ahli-puspanita.csv'});document.body.append(a);a.click();a.remove();}},'Muat turun CSV'),
+      h('button',{class:'btn sm ghost',onclick:doLogout},ic('out'),'Log keluar'))),
+    h('div',{class:'twrap'},h('table',null,h('thead',null,h('tr',null,['ID','Nama','Kategori','Telefon','Minat','Daftar','Status','Tindakan'].map(t=>h('th',{scope:'col'},t)))),tbody)));
+  drawAll(); return wrap;
+}
+
+/* ---------- Penghala ---------- */
+const view = () => $('#view');
+let seq = 0;
+async function route(){
+  const my=++seq, hash=location.hash.slice(1)||'utama', [name,arg]=hash.split('?');
+  renderChrome();
+  const guard = (needRole) => {
+    if (!S.user) { go('log-masuk'); return false; }
+    if (needRole && S.user.role!==needRole) { go(S.user.role==='admin'?'admin':'akaun'); return false; }
+    return true;
+  };
+  let node;
+  switch(name){
+    case 'utama': node=viewHome(); break;
+    case 'aktiviti': node=viewAktiviti(); break;
+    case 'keahlian': node=viewKeahlian(); break;
+    case 'galeri': node=viewGaleri(); break;
+    case 'hebahan': node=viewHebahan(); break;
+    case 'cari': node=viewCari(decodeURIComponent(arg||'')); break;
+    case 'daftar': node=viewDaftar(); break;
+    case 'log-masuk': if (S.user){ go(S.user.role==='admin'?'admin':'akaun'); return; } node=await viewLogin(); break;
+    case 'akaun': if(!guard()) return; if(S.user.role==='admin'){go('admin');return;} node=viewAkaun(); break;
+    case 'admin': if(!guard('admin')) return; node=await viewAdmin(); break;
+    default: node=viewHome();
+  }
+  if (my!==seq) return;
+  view().replaceChildren(node);
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange', route);
+$('#searchForm').addEventListener('submit', e=>{ e.preventDefault(); const v=$('#q').value.trim(); if(v) location.hash='cari?'+encodeURIComponent(v); });
+
+async function start(saved){
+  if (saved && saved.draft) draft = {minat:[], ...saved.draft};
+  await restoreSession();
+  route();
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { try{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){} }
+}
+const hot = window.claude?.hot;
+hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+</script>
+</body>
+</html>
