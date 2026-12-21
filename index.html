@@ -130,6 +130,19 @@ button{font:inherit;cursor:pointer}
 .quote p{margin:0;font-size:13.5px}
 
 .jk{display:flex;flex-direction:column;gap:14px}
+.art.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gallery.photos{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.ph-btn{display:block;width:100%;aspect-ratio:4/3;padding:0;border:0;background:var(--lavender);cursor:zoom-in;overflow:hidden}
+.ph-btn img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.ph-btn:hover img{transform:scale(1.04)}
+.lb{position:fixed;inset:0;z-index:70;background:rgba(30,12,38,.92);display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;padding:16px}
+.lb-f{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
+.lb-img{max-width:100%;max-height:82vh;object-fit:contain;border-radius:10px}
+.lb-cap{margin:0;color:#fff;font-size:14px;text-align:center}
+.lb-b{background:rgba(255,255,255,.14);color:#fff;border:0;width:44px;height:44px;border-radius:50%;font-size:28px;line-height:1}
+.lb-b:hover{background:rgba(255,255,255,.28)}
+.lb-x{position:absolute;top:12px;right:12px}
+@media (max-width:600px){.lb{grid-template-columns:40px minmax(0,1fr) 40px;padding:8px}.lb-b{width:36px;height:36px}}
 .jk-fig{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 6px 18px rgba(92,28,112,.10);background:#fff}
 .jk-fig img{display:block;width:100%;height:auto}
 .jk-small{padding:10px 14px;opacity:.95}
@@ -307,7 +320,7 @@ const KAT_ART = {'Bengkel Kreativiti':['k-Bengkel','palette'],'Program Kebajikan
 /* Sumber: siaran Facebook rasmi Kolej Komuniti Kuantan (17 Dis 2026). Tambah aktiviti baharu di sini. */
 const AKTIVITI = [
   {id:'a0',tajuk:'Program Move and Shine (tema hitam dan pink)',tarikh:'2026-01-17',tempat:'Taman Bandar, Kuantan',kat:'Kesihatan',nota:'Zumba dan sarapan sihat bersama kakitangan wanita KKKUA.'},
-  {id:'a1',tajuk:'Majlis Santapan Wanita Supernova 2026',tarikh:'2026-12-11',tempat:'Aura Megaview, Kuantan',kat:'Santapan Wanita',nota:'Bertemakan Colour Block, majlis ini mengeratkan silaturahim dan menyemarakkan semangat kebersamaan warga wanita KKKUA.'}
+  {id:'a1',tajuk:'Majlis Santapan Wanita Supernova 2026',tarikh:'2026-12-11',tempat:'Aura Megaview, Kuantan',kat:'Santapan Wanita',foto:'img/supernova-01.jpg',nota:'Bertemakan Colour Block, majlis ini mengeratkan silaturahim dan menyemarakkan semangat kebersamaan warga wanita KKKUA.'}
 ];
 const HEBAHAN = [
   {tarikh:'2026-12-17',tajuk:'Sorotan Majlis Santapan Wanita Supernova 2026',isi:'Majlis anjuran PUSPANITA Kolej Komuniti Kuantan telah berlangsung pada 11 Disember 2026 di Aura Megaview, Kuantan. Bertemakan Colour Block, majlis ini menjadi wadah untuk mengeratkan silaturahim dan menyemarakkan semangat kebersamaan dalam kalangan warga wanita KKKUA.'}
@@ -323,6 +336,19 @@ const JK = {
     biro: [['Pn. Ida Fadliza binti Abu Zarin','Biro Kesihatan'],['Pn. Norizan binti Mohamad','Biro Keusahawanan'],['Pn. Yusnita binti Ismail','Biro Kepenggunaan & Perundangan'],['Pn. Aizuriza binti Ab Aziz','Biro Kebajikan Agama'],['Pn. Nadhrah binti Mohd Ishak','Biro ICT'],['Pn. Masita binti Hassan','Biro Lestari Alam Hijau'],['Pn. Umaimah Nasuuha binti Mohd Ghani','Biro Pendidikan & Pembangunan Keluarga'],['Pn. Nurul Safawati binti Abd Aziz','Biro Sosial & Sukan'],['Pn. Norfarani binti Salehudin','Pemeriksa Kira-Kira'],['Pn. Rosmiza binti Wira','Pemegang Amanah']]
   }
 };
+/* Album Santapan Wanita Supernova 2026 (11 Dis 2026, Aura Megaview, Kuantan) */
+const GAMBAR = [
+  ['img/supernova-01.jpg','Warga wanita KKKUA bergambar beramai-ramai'],
+  ['img/supernova-02.jpg','Santapan bersama di meja bulat'],
+  ['img/supernova-03.jpg','Ahli PUSPANITA menikmati hidangan'],
+  ['img/supernova-04.jpg','Suasana meriah di dewan santapan'],
+  ['img/supernova-05.jpg','Bersantap dan berbual mesra'],
+  ['img/supernova-06.jpg','Sesi penyampaian dan pengumuman'],
+  ['img/supernova-07.jpg','Merakam detik bersama'],
+  ['img/supernova-08.jpg','Pemandangan seluruh dewan'],
+  ['img/supernova-09.jpg','Sesi bergambar di tepi sungai'],
+  ['img/supernova-10.jpg','Bergambar di tangga, tema Colour Block']
+].map(([src,t])=>({src,t}));
 const TODAY = new Date().toISOString().slice(0,10);
 const akanDatang = () => AKTIVITI.filter(a=>a.tarikh>=TODAY).sort((a,b)=>a.tarikh.localeCompare(b.tarikh));
 
@@ -353,6 +379,7 @@ function confirmBox(title, text, okLabel){
         h('div',{class:'actions'},h('button',{class:'btn danger',onclick:()=>close(true)},okLabel),h('button',{class:'btn ghost',onclick:()=>close(false)},'Batal')))));
   });
 }
+const photoArt = src => h('div',{class:'art ph'},h('img',{src,alt:'',loading:'lazy'}));
 function art(kat, glyphOnly){
   const [cls, g] = KAT_ART[kat] || KAT_ART['Bengkel Kreativiti'];
   return h('div',{class:'art '+cls}, flowerSvg('big'), ic(g,'glyph'));
@@ -470,7 +497,7 @@ function renderChrome(){
 
 /* ---------- Paparan ---------- */
 function eventRow(a){
-  return h('a',{class:'ev',href:'#aktiviti'}, art(a.kat),
+  return h('a',{class:'ev',href:'#aktiviti'}, a.foto?photoArt(a.foto):art(a.kat),
     h('div',null,h('span',{class:'d'},ic('calendar'),fmtDate(a.tarikh),a.tarikh<TODAY&&h('span',{class:'pill menunggu',style:'margin-left:6px;font-size:11px;padding:1px 8px'},'Telah berlangsung')),h('b',null,a.tajuk),h('span',{class:'l'},ic('pin'),a.tempat)),
     ic('chev'));
 }
@@ -487,7 +514,7 @@ function viewHome(){
   const icons = {'Bengkel Kreativiti':'palette','Program Kebajikan':'hand','Santapan Wanita':'cup'};
   const main = h('div',{class:'stack'}, hero,
     h('div',{class:'sec-head'}, h('h2',null,flowerSvg('flower-sm'),'Aktiviti PUSPANITA'),h('span',{class:'rule'}),h('a',{href:'#aktiviti'},'Lihat Semua Aktiviti',ic('chev'))),
-    h('div',{class:'cards'}, cats.map(c=>h('a',{class:'card',href:'#aktiviti',style:'text-decoration:none;color:inherit'}, art(c), h('div',{class:'cap'},ic(icons[c]),c)))));
+    h('div',{class:'cards'}, cats.map(c=>h('a',{class:'card',href:'#aktiviti',style:'text-decoration:none;color:inherit'}, c==='Santapan Wanita'?photoArt(GAMBAR[0].src):art(c), h('div',{class:'cap'},ic(icons[c]),c)))));
   const lastNews = HEBAHAN[0];
   const sorotan = lastNews && h('section',{class:'ann'},h('small',null,'Sorotan terkini \u00B7 '+fmtDate(lastNews.tarikh)),h('h3',null,lastNews.tajuk),h('p',null,lastNews.isi),h('p',{style:'margin-top:8px'},h('a',{href:'#hebahan'},'Lihat semua hebahan')));
   const jkPanel = (thn,d,extra='') => h('article',{class:'jk-panel '+extra},
@@ -520,10 +547,29 @@ function viewKeahlian(){
       h('li',null,h('b',null,'Terima kad ahli'),'Log masuk untuk melihat status dan kad ahli digital.')),
     h('div',{class:'actions'},h('a',{class:'btn',href:'#daftar'},'Daftar Ahli',ic('chev')),h('a',{class:'btn ghost',href:'#log-masuk'},'Semak status keahlian')));
 }
+function lightbox(list,i){
+  const img=h('img',{class:'lb-img',alt:''}), cap=h('p',{class:'lb-cap'});
+  const show=()=>{ img.src=list[i].src; img.alt=list[i].t; cap.textContent=list[i].t+' ('+(i+1)+' / '+list.length+')'; };
+  const step=d=>{ i=(i+d+list.length)%list.length; show(); };
+  const close=()=>{ $('#layer').replaceChildren(); removeEventListener('keydown',key); };
+  const key=e=>{ if(e.key==='Escape') close(); else if(e.key==='ArrowRight') step(1); else if(e.key==='ArrowLeft') step(-1); };
+  addEventListener('keydown',key);
+  $('#layer').replaceChildren(h('div',{class:'lb',role:'dialog','aria-modal':'true','aria-label':'Paparan gambar',onclick:e=>{ if(e.target.classList.contains('lb')) close(); }},
+    h('button',{class:'lb-b lb-x','aria-label':'Tutup',onclick:close},'\u00D7'),
+    h('button',{class:'lb-b lb-p','aria-label':'Gambar sebelum',onclick:()=>step(-1)},'\u2039'),
+    h('figure',{class:'lb-f'},img,cap),
+    h('button',{class:'lb-b lb-n','aria-label':'Gambar seterusnya',onclick:()=>step(1)},'\u203A')));
+  show();
+}
 function viewGaleri(){
-  const items=[['Santapan Wanita Supernova 2026','Santapan Wanita']];
-  return h('div',{class:'page',style:'max-width:none'},h('h2',{class:'t'},'Galeri'),h('p',{class:'lead'},'Foto aktiviti akan dimuat naik di sini.'),
-    h('div',{class:'gallery'},items.map(([t,k])=>h('figure',null,art(k),h('figcaption',null,t)))));
+  const a=AKTIVITI.find(x=>x.id==='a1');
+  return h('div',{class:'page',style:'max-width:none'},h('h2',{class:'t'},'Galeri'),
+    h('p',{class:'lead'},'Foto aktiviti PUSPANITA. Klik gambar untuk melihat saiz penuh.'),
+    h('h3',{style:'color:var(--plum);margin:0 0 2px'},a.tajuk),
+    h('p',{style:'margin:0 0 14px;color:var(--muted);font-size:13.5px'},fmtDate(a.tarikh)+' \u00B7 '+a.tempat),
+    h('div',{class:'gallery photos'},GAMBAR.map((g,i)=>h('figure',null,
+      h('button',{class:'ph-btn','aria-label':'Buka gambar: '+g.t,onclick:()=>lightbox(GAMBAR,i)},h('img',{src:g.src,alt:g.t,loading:'lazy'})),
+      h('figcaption',null,g.t)))));
 }
 function viewHebahan(){
   return h('div',{class:'page'},h('h2',{class:'t'},'Hebahan'),h('p',{class:'lead'},'Berita dan notis terkini daripada jawatankuasa.'),
