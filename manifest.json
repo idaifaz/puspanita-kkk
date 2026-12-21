@@ -1,0 +1,14 @@
+{
+  "name": "PUSPANITA Kolej Komuniti Kuantan",
+  "short_name": "PUSPANITA",
+  "description": "Portal aktiviti dan pendaftaran keahlian PUSPANITA Kolej Komuniti Kuantan",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6eefb",
+  "theme_color": "#5c1c70",
+  "lang": "ms",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
