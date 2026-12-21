@@ -129,20 +129,20 @@ button{font:inherit;cursor:pointer}
 .quote .meta .ic{width:1.1em;height:1.1em}
 .quote p{margin:0;font-size:13.5px}
 
-.jk{display:flex;flex-direction:column;gap:14px;background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:20px;padding:16px}
-.jk ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.jk-th{margin-left:auto;font-weight:600;color:var(--plum);white-space:nowrap;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
-.jk-top{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px!important}
-.jk-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.jk-card{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #f0e3f7;border-radius:14px;padding:10px 14px}
-.jk-card .avatar{width:40px;height:40px}
-.jk-card b{display:block;font-size:13.5px;line-height:1.25;color:var(--plum-deep)}
-.jk-card span:not(.avatar){font-size:12.5px;color:var(--orchid);font-weight:600}
-.jk-card.lead{background:linear-gradient(135deg,var(--orchid),var(--plum));border:0}
-.jk-card.lead b,.jk-card.lead span:not(.avatar){color:#fff}
-.jk-card.lead .avatar{background:rgba(255,255,255,.22)}
-@media (max-width:1100px){.jk-top{grid-template-columns:repeat(2,minmax(0,1fr))}.jk-cols{grid-template-columns:1fr}}
-@media (max-width:860px){.jk-th{display:none}}@media (max-width:520px){.jk-top{grid-template-columns:1fr}}
+.jk{display:flex;flex-direction:column;gap:14px}
+.jk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.jk-panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 6px 18px rgba(92,28,112,.08)}
+.jk-panel h3{display:flex;align-items:center;gap:8px;font-size:17px;color:var(--plum);margin-bottom:10px}
+.jk-panel ul{list-style:none;margin:0;padding:0}
+.jk-panel li{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.jk-panel li b{font-size:11.5px;font-weight:600;color:var(--orchid)}
+.jk-panel li span{font-size:12.5px;color:var(--plum-deep)}
+.jk-panel .jk-lead{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.jk-lead li{background:var(--lavender);border-radius:10px;padding:7px 10px}
+.jk-biro{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;border-top:1px solid var(--line);padding-top:12px}
+.jk-panel .pill{background:var(--ok-bg);color:var(--ok);font-size:11px;padding:1px 9px}
+@media (max-width:1100px){.jk-grid{grid-template-columns:1fr}}
+@media (max-width:520px){.jk-lead,.jk-biro{grid-template-columns:1fr}}
 .page{max-width:900px}
 .page h2.t{font-size:30px;color:var(--plum);margin-bottom:6px}
 .page .lead{color:var(--muted);margin:0 0 20px}
@@ -301,19 +301,17 @@ const AKTIVITI = [
 const HEBAHAN = [
   {tarikh:'2026-12-17',tajuk:'Sorotan Majlis Santapan Wanita Supernova 2026',isi:'Majlis anjuran PUSPANITA Kolej Komuniti Kuantan telah berlangsung pada 11 Disember 2026 di Aura Megaview, Kuantan. Bertemakan Colour Block, majlis ini menjadi wadah untuk mengeratkan silaturahim dan menyemarakkan semangat kebersamaan dalam kalangan warga wanita KKKUA.'}
 ];
-/* Jawatankuasa PUSPANITA KK Kuantan (sumber: carta rasmi "Jawatankuasa PUSPANITA Kolej Komuniti Kuantan 2025") */
-const JK_TAJUK = 'Jawatankuasa PUSPANITA Kolej Komuniti Kuantan 2025';
-const JK_UTAMA = [
-  ['Pn. Nur Jannah bt Ibrahim','Pengerusi'],
-  ['Pn. Nurul Aina Ulmardhiah bt Zainal Abidin','Timbalan Pengerusi'],
-  ['Pn. Afiqah binti Jamaludin','Setiausaha'],
-  ['Cik Nor Idayu binti Nordin','Bendahari']
-];
-const JK_BIRO = [
-  [['Pn. Ida Fadliza binti Abu Zarin','Biro Kesihatan'],['Pn. Norizan binti Mohamad','Biro Keusahawanan'],['Pn. Yusnita binti Ismail','Biro Kepenggunaan & Perundangan']],
-  [['Pn. Aizuriza binti Ab Aziz','Biro Kebajikan Agama'],['Pn. Norjannah binti Sanapi','Biro ICT'],['Pn. Masita binti Hassan','Biro Lestari Alam Hijau'],['Pn. Umaimah Nasuuha binti Mohd Ghani','Biro Pendidikan & Pembangunan Keluarga']],
-  [['Pn. Nurul Safawati binti Abd Aziz','Biro Sosial & Sukan'],['Pn. Norfarani binti Salehudin','Pemeriksa Kira-Kira'],['Pn. Faridah Hanim bt Mohd Hussain','Pemegang Amanah']]
-];
+/* Jawatankuasa PUSPANITA KK Kuantan ikut tahun (sumber: carta rasmi 2025 dan 2026). Format: [nama, jawatan] */
+const JK = {
+  2025: {
+    utama: [['Pn. Nur Jannah bt Ibrahim','Pengerusi'],['Pn. Nurul Aina Ulmardhiah bt Zainal Abidin','Timbalan Pengerusi'],['Pn. Afiqah binti Jamaludin','Setiausaha'],['Cik Nor Idayu binti Nordin','Bendahari']],
+    biro: [['Pn. Ida Fadliza binti Abu Zarin','Biro Kesihatan'],['Pn. Norizan binti Mohamad','Biro Keusahawanan'],['Pn. Yusnita binti Ismail','Biro Kepenggunaan & Perundangan'],['Pn. Aizuriza binti Ab Aziz','Biro Kebajikan Agama'],['Pn. Norjannah binti Sanapi','Biro ICT'],['Pn. Masita binti Hassan','Biro Lestari Alam Hijau'],['Pn. Umaimah Nasuuha binti Mohd Ghani','Biro Pendidikan & Pembangunan Keluarga'],['Pn. Nurul Safawati binti Abd Aziz','Biro Sosial & Sukan'],['Pn. Norfarani binti Salehudin','Pemeriksa Kira-Kira'],['Pn. Faridah Hanim bt Mohd Hussain','Pemegang Amanah']]
+  },
+  2026: {
+    utama: [['Pn. Siti Nur Jannah binti Mohd Ibrahim','Pengerusi'],['Pn. Nurul Aina Ulmardhiah bt Zainal Abidin','Timbalan Pengerusi'],['Pn. Afiqah binti Jamaludin','Setiausaha'],['Cik Siti Nor Suhaila binti Che Amat','Bendahari']],
+    biro: [['Pn. Ida Fadliza binti Abu Zarin','Biro Kesihatan'],['Pn. Norizan binti Mohamad','Biro Keusahawanan'],['Pn. Yusnita binti Ismail','Biro Kepenggunaan & Perundangan'],['Pn. Aizuriza binti Ab Aziz','Biro Kebajikan Agama'],['Pn. Nadhrah binti Mohd Ishak','Biro ICT'],['Pn. Masita binti Hassan','Biro Lestari Alam Hijau'],['Pn. Umaimah Nasuuha binti Mohd Ghani','Biro Pendidikan & Pembangunan Keluarga'],['Pn. Nurul Safawati binti Abd Aziz','Biro Sosial & Sukan'],['Pn. Norfarani binti Salehudin','Pemeriksa Kira-Kira'],['Pn. Rosmiza binti Wira','Pemegang Amanah']]
+  }
+};
 const TODAY = new Date().toISOString().slice(0,10);
 const akanDatang = () => AKTIVITI.filter(a=>a.tarikh>=TODAY).sort((a,b)=>a.tarikh.localeCompare(b.tarikh));
 
@@ -486,13 +484,14 @@ function viewHome(){
       h('a',{class:'btn',href:'#daftar'},'Daftar Ahli',ic('chev'))));
   const lastNews = HEBAHAN[0];
   const sorotan = lastNews && h('section',{class:'ann'},h('small',null,'Sorotan terkini \u00B7 '+fmtDate(lastNews.tarikh)),h('h3',null,lastNews.tajuk),h('p',null,lastNews.isi),h('p',{style:'margin-top:8px'},h('a',{href:'#hebahan'},'Lihat semua hebahan')));
-  const jkCard = ([n,j],cls='') => h('li',{class:'jk-card '+cls},h('span',{class:'avatar'},n.replace(/^(Pn\.|Cik)\s+/,'')[0]),h('div',null,h('b',null,n),h('span',null,j)));
+  const jkPanel = (thn,d) => h('article',{class:'jk-panel'},
+    h('h3',null,'Tahun '+thn,thn===2026&&h('span',{class:'pill'},'Terkini')),
+    h('ul',{class:'jk-lead'},d.utama.map(([n,j])=>h('li',null,h('b',null,j),h('span',null,n)))),
+    h('ul',{class:'jk-biro'},d.biro.map(([n,j])=>h('li',null,h('b',null,j),h('span',null,n)))));
   const jk = h('section',{class:'jk','aria-labelledby':'jk-t'},
-    h('div',{class:'sec-head'},h('h2',{id:'jk-t'},flowerSvg('flower-sm'),'Jawatankuasa PUSPANITA'),h('span',{class:'rule'}),h('small',{class:'jk-th'},'Kolej Komuniti Kuantan 2025')),
-    h('ul',{class:'jk-top'},JK_UTAMA.map(x=>jkCard(x,'lead'))),
-    h('div',{class:'jk-cols'},JK_BIRO.map(col=>h('ul',null,col.map(x=>jkCard(x))))));
-  return h('div',null,jk,h('div',{class:'home',style:'margin-top:24px'},main,aside),sorotan&&h('div',{style:'margin-top:26px'},sorotan));
-}
+    h('div',{class:'sec-head'},h('h2',{id:'jk-t'},flowerSvg('flower-sm'),'Jawatankuasa PUSPANITA'),h('span',{class:'rule'})),
+    h('div',{class:'jk-grid'},[2025,2026].map(y=>jkPanel(y,JK[y]))));
+  return h('div',null,h('div',{class:'home'},main,aside),h('div',{style:'margin-top:26px'},jk),sorotan&&h('div',{style:'margin-top:26px'},sorotan));}
 function viewAktiviti(){
   let f='Semua'; const list=h('div',{class:'list'});
   const chips=h('div',{class:'chips',role:'group','aria-label':'Tapis kategori'});
