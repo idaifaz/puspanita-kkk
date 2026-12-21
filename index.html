@@ -491,7 +491,8 @@ function viewHome(){
   const jk = h('section',{class:'jk','aria-labelledby':'jk-t'},
     h('div',{class:'sec-head'},h('h2',{id:'jk-t'},flowerSvg('flower-sm'),'Jawatankuasa PUSPANITA'),h('span',{class:'rule'})),
     h('div',{class:'jk-grid'},[2025,2026].map(y=>jkPanel(y,JK[y]))));
-  return h('div',null,h('div',{class:'home'},main,aside),h('div',{style:'margin-top:26px'},jk),sorotan&&h('div',{style:'margin-top:26px'},sorotan));}
+  main.insertBefore(jk, main.children[1]); /* carta jawatankuasa di bawah banner, atas Aktiviti */
+  return h('div',null,h('div',{class:'home'},main,aside),sorotan&&h('div',{style:'margin-top:26px'},sorotan));}
 function viewAktiviti(){
   let f='Semua'; const list=h('div',{class:'list'});
   const chips=h('div',{class:'chips',role:'group','aria-label':'Tapis kategori'});
