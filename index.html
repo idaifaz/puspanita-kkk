@@ -130,7 +130,17 @@ button{font:inherit;cursor:pointer}
 .quote p{margin:0;font-size:13.5px}
 
 .jk{display:flex;flex-direction:column;gap:14px}
-.jk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.jk-fig{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 6px 18px rgba(92,28,112,.10);background:#fff}
+.jk-fig img{display:block;width:100%;height:auto}
+.jk-small{padding:10px 14px;opacity:.95}
+.jk-small h3{font-size:14px;margin-bottom:8px;color:var(--muted)}
+.jk-small li b{font-size:10.5px}.jk-small li span{font-size:11.5px}
+.jk-panel.jk-small .jk-lead{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.jk-small .jk-lead li{padding:5px 8px}
+.jk-small .jk-biro{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;padding-top:8px}
+@media (max-width:700px){.jk-panel.jk-small .jk-lead,.jk-small .jk-biro{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.jk-panel.jk-small .jk-lead,.jk-small .jk-biro{grid-template-columns:1fr}}
+.jk-grid{display:none}
 .jk-panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 6px 18px rgba(92,28,112,.08)}
 .jk-panel h3{display:flex;align-items:center;gap:8px;font-size:17px;color:var(--plum);margin-bottom:10px}
 .jk-panel ul{list-style:none;margin:0;padding:0}
@@ -296,6 +306,7 @@ const MINAT = ['Bengkel Kreativiti','Program Kebajikan','Santapan Wanita','Kesih
 const KAT_ART = {'Bengkel Kreativiti':['k-Bengkel','palette'],'Program Kebajikan':['k-Program','hand'],'Santapan Wanita':['k-Santapan','cup'],'Kesihatan':['k-Kesihatan','run']};
 /* Sumber: siaran Facebook rasmi Kolej Komuniti Kuantan (17 Dis 2026). Tambah aktiviti baharu di sini. */
 const AKTIVITI = [
+  {id:'a0',tajuk:'Program Move and Shine (tema hitam dan pink)',tarikh:'2026-01-17',tempat:'Taman Bandar, Kuantan',kat:'Kesihatan',nota:'Zumba dan sarapan sihat bersama kakitangan wanita KKKUA.'},
   {id:'a1',tajuk:'Majlis Santapan Wanita Supernova 2026',tarikh:'2026-12-11',tempat:'Aura Megaview, Kuantan',kat:'Santapan Wanita',nota:'Bertemakan Colour Block, majlis ini mengeratkan silaturahim dan menyemarakkan semangat kebersamaan warga wanita KKKUA.'}
 ];
 const HEBAHAN = [
@@ -484,14 +495,16 @@ function viewHome(){
       h('a',{class:'btn',href:'#daftar'},'Daftar Ahli',ic('chev'))));
   const lastNews = HEBAHAN[0];
   const sorotan = lastNews && h('section',{class:'ann'},h('small',null,'Sorotan terkini \u00B7 '+fmtDate(lastNews.tarikh)),h('h3',null,lastNews.tajuk),h('p',null,lastNews.isi),h('p',{style:'margin-top:8px'},h('a',{href:'#hebahan'},'Lihat semua hebahan')));
-  const jkPanel = (thn,d) => h('article',{class:'jk-panel'},
-    h('h3',null,'Tahun '+thn,thn===2026&&h('span',{class:'pill'},'Terkini')),
+  const jkPanel = (thn,d,extra='') => h('article',{class:'jk-panel '+extra},
+    h('h3',null,'Tahun '+thn),
     h('ul',{class:'jk-lead'},d.utama.map(([n,j])=>h('li',null,h('b',null,j),h('span',null,n)))),
     h('ul',{class:'jk-biro'},d.biro.map(([n,j])=>h('li',null,h('b',null,j),h('span',null,n)))));
+  const j26 = JK[2026];
+  const alt26 = 'Carta Jawatankuasa PUSPANITA Kolej Komuniti Kuantan 2026. '+[...j26.utama,...j26.biro].map(([n,j])=>j+': '+n).join('. ')+'.';
   const jk = h('section',{class:'jk','aria-labelledby':'jk-t'},
-    h('div',{class:'sec-head'},h('h2',{id:'jk-t'},flowerSvg('flower-sm'),'Jawatankuasa PUSPANITA'),h('span',{class:'rule'})),
-    h('div',{class:'jk-grid'},[2025,2026].map(y=>jkPanel(y,JK[y]))));
-  main.insertBefore(jk, main.children[1]); /* carta jawatankuasa di bawah banner, atas Aktiviti */
+    h('div',{class:'sec-head'},h('h2',{id:'jk-t'},flowerSvg('flower-sm'),'Jawatankuasa PUSPANITA 2026'),h('span',{class:'rule'}),h('span',{class:'pill diluluskan'},'Terkini')),
+    h('figure',{class:'jk-fig'},h('img',{src:'jk-2026.webp',alt:alt26,width:1536,height:1024,loading:'lazy'})),
+    jkPanel(2025,JK[2025],'jk-small'));  main.insertBefore(jk, main.children[1]); /* carta jawatankuasa di bawah banner, atas Aktiviti */
   return h('div',null,h('div',{class:'home'},main,aside),sorotan&&h('div',{style:'margin-top:26px'},sorotan));}
 function viewAktiviti(){
   let f='Semua'; const list=h('div',{class:'list'});
