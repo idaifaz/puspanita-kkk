@@ -280,24 +280,15 @@ const CONFIG = { API_URL: "https://script.google.com/macros/s/AKfycbwMiUrem_0Iy4
 const KATEGORI = ['Pensyarah','Kakitangan Sokongan','Isteri Kakitangan','Pesara / Alumni','Lain-lain'];
 const MINAT = ['Bengkel Kreativiti','Program Kebajikan','Santapan Wanita','Kesihatan'];
 const KAT_ART = {'Bengkel Kreativiti':['k-Bengkel','palette'],'Program Kebajikan':['k-Program','hand'],'Santapan Wanita':['k-Santapan','cup'],'Kesihatan':['k-Kesihatan','run']};
+/* Sumber: siaran Facebook rasmi Kolej Komuniti Kuantan (17 Dis 2026). Tambah aktiviti baharu di sini. */
 const AKTIVITI = [
-  {id:'a1',tajuk:'Senam Sihat PUSPANITA',tarikh:'2027-02-10',tempat:'Dataran Kolej Komuniti Kuantan',kat:'Kesihatan'},
-  {id:'a2',tajuk:'Kelas Ikatan Bunga Elegan',tarikh:'2027-02-24',tempat:'Bilik Aktiviti, KK Kuantan',kat:'Bengkel Kreativiti'},
-  {id:'a3',tajuk:'Program Sumbangan Bakul Kasih',tarikh:'2027-03-13',tempat:'Dewan Serbaguna, KK Kuantan',kat:'Program Kebajikan'},
-  {id:'a4',tajuk:'Santapan Hari Wanita',tarikh:'2027-03-08',tempat:'Kafeteria Pelajar, KK Kuantan',kat:'Santapan Wanita'},
-  {id:'a5',tajuk:'Bengkel Lukisan Batik Kontemporari',tarikh:'2027-04-14',tempat:'Studio Seni, KK Kuantan',kat:'Bengkel Kreativiti'},
-  {id:'a6',tajuk:'Jalan Santai Bersama Keluarga',tarikh:'2027-04-25',tempat:'Taman Tasik Kuantan',kat:'Kesihatan'}
+  {id:'a1',tajuk:'Majlis Santapan Wanita Supernova 2026',tarikh:'2026-12-11',tempat:'Aura Megaview, Kuantan',kat:'Santapan Wanita',nota:'Bertemakan Colour Block, majlis ini mengeratkan silaturahim dan menyemarakkan semangat kebersamaan warga wanita KKKUA.'}
 ];
 const HEBAHAN = [
-  {tarikh:'2026-12-15',tajuk:'Pendaftaran ahli baharu dibuka',isi:'Semua warga wanita Kolej Komuniti Kuantan dijemput mendaftar sebagai ahli PUSPANITA melalui portal ini.'},
-  {tarikh:'2026-12-01',tajuk:'Takwim aktiviti 2027 diumumkan',isi:'Senarai aktiviti separuh pertama 2027 sudah boleh dilihat di halaman Aktiviti.'},
-  {tarikh:'2026-11-20',tajuk:'Terima kasih kepada semua penyumbang',isi:'Program kebajikan tahun ini berjaya disempurnakan hasil sumbangan dan tenaga sukarelawan ahli.'}
+  {tarikh:'2026-12-17',tajuk:'Sorotan Majlis Santapan Wanita Supernova 2026',isi:'Majlis anjuran PUSPANITA Kolej Komuniti Kuantan telah berlangsung pada 11 Disember 2026 di Aura Megaview, Kuantan. Bertemakan Colour Block, majlis ini menjadi wadah untuk mengeratkan silaturahim dan menyemarakkan semangat kebersamaan dalam kalangan warga wanita KKKUA.'}
 ];
-const SUARA = [
-  {n:'Pn. Norazlina',s:'Ahli PUSPANITA',h:38,c:6,t:'Aktiviti PUSPANITA sangat bermakna. Dapat belajar kemahiran baharu, eratkan silaturahim dan rasa lebih bersemangat!'},
-  {n:'Cik Siti Hajar',s:'Ahli PUSPANITA',h:52,c:9,t:'Program kebajikan anjuran PUSPANITA mengajar kita erti prihatin dan berkongsi kegembiraan dengan masyarakat.'},
-  {n:'Pn. Zainab',s:'Ahli PUSPANITA',h:46,c:7,t:'Suka sangat dengan pelbagai aktiviti PUSPANITA. Bukan sahaja bermanfaat, malah mewujudkan suasana kerja yang lebih harmoni.'}
-];
+const TODAY = new Date().toISOString().slice(0,10);
+const akanDatang = () => AKTIVITI.filter(a=>a.tarikh>=TODAY).sort((a,b)=>a.tarikh.localeCompare(b.tarikh));
 
 /* ---------- Pembantu ---------- */
 const $ = (s, r=document) => r.querySelector(s);
@@ -444,11 +435,11 @@ function renderChrome(){
 /* ---------- Paparan ---------- */
 function eventRow(a){
   return h('a',{class:'ev',href:'#aktiviti'}, art(a.kat),
-    h('div',null,h('span',{class:'d'},ic('calendar'),fmtDate(a.tarikh)),h('b',null,a.tajuk),h('span',{class:'l'},ic('pin'),a.tempat)),
+    h('div',null,h('span',{class:'d'},ic('calendar'),fmtDate(a.tarikh),a.tarikh<TODAY&&h('span',{class:'pill menunggu',style:'margin-left:6px;font-size:11px;padding:1px 8px'},'Telah berlangsung')),h('b',null,a.tajuk),h('span',{class:'l'},ic('pin'),a.tempat)),
     ic('chev'));
 }
 function viewHome(){
-  const next = AKTIVITI.slice().sort((a,b)=>a.tarikh.localeCompare(b.tarikh)).slice(0,2);
+  const next = akanDatang().slice(0,2);
   const hero = html(`<section class="hero" aria-labelledby="hero-t">
     <svg class="art flower" viewBox="0 0 400 330" aria-hidden="true" style="color:#fff"><g opacity=".16"><use href="#flower" x="150" y="-20" width="300" height="300"/></g><g opacity=".22"><use href="#flower" x="260" y="150" width="190" height="190"/></g><g opacity=".12"><use href="#flower" x="60" y="190" width="150" height="150"/></g></svg>
     <h2 id="hero-t">Bersama,<br>Berkembang,<br>Bersinar.</h2>
@@ -462,24 +453,23 @@ function viewHome(){
     h('div',{class:'sec-head'}, h('h2',null,flowerSvg('flower-sm'),'Aktiviti PUSPANITA'),h('span',{class:'rule'}),h('a',{href:'#aktiviti'},'Lihat Semua Aktiviti',ic('chev'))),
     h('div',{class:'cards'}, cats.map(c=>h('a',{class:'card',href:'#aktiviti',style:'text-decoration:none;color:inherit'}, art(c), h('div',{class:'cap'},ic(icons[c]),c)))));
   const aside = h('div',{class:'stack'},
-    h('section',{class:'panel'}, h('h2',null,ic('calendar'),'Aktiviti Akan Datang'), next.map(eventRow)),
+    h('section',{class:'panel'}, h('h2',null,ic('calendar'),'Aktiviti Akan Datang'), next.length?next.map(eventRow):h('p',{style:'margin:0;color:var(--muted)'},'Belum ada aktiviti dijadualkan. Aktiviti seterusnya akan diumumkan di sini.')),
     h('section',{class:'join'}, flowerSvg('art-f'), h('h2',null,ic('users'),'Jom Sertai Komuniti!'),
       h('p',null,'Jadilah sebahagian daripada PUSPANITA Kolej Komuniti Kuantan. Luaskan jaringan, kembangkan potensi dan bersinar bersama.'),
       h('a',{class:'btn',href:'#daftar'},'Daftar Ahli',ic('chev'))));
-  const voices = h('section',{class:'voices','aria-labelledby':'sv'}, h('h2',{id:'sv'},ic('chat'),'Suara Ahli'),
-    SUARA.map(s=>h('article',{class:'quote'}, h('header',null,h('span',{class:'avatar'},s.n.split(' ').pop()[0]),h('div',null,h('b',null,s.n),h('small',null,s.s)),
-      h('div',{class:'meta'},h('span',null,ic('heart'),s.h),h('span',null,ic('chat'),s.c))), h('p',null,'\u201C'+s.t+'\u201D'))));
-  return h('div',null,h('div',{class:'home'},main,aside),h('div',{style:'margin-top:26px'},voices));
+  const lastNews = HEBAHAN[0];
+  const sorotan = lastNews && h('section',{class:'ann'},h('small',null,'Sorotan terkini \u00B7 '+fmtDate(lastNews.tarikh)),h('h3',null,lastNews.tajuk),h('p',null,lastNews.isi),h('p',{style:'margin-top:8px'},h('a',{href:'#hebahan'},'Lihat semua hebahan')));
+  return h('div',null,h('div',{class:'home'},main,aside),sorotan&&h('div',{style:'margin-top:26px'},sorotan));
 }
 function viewAktiviti(){
   let f='Semua'; const list=h('div',{class:'list'});
   const chips=h('div',{class:'chips',role:'group','aria-label':'Tapis kategori'});
   const draw=()=>{
     chips.replaceChildren(...['Semua',...MINAT].map(c=>h('button',{class:'chip','aria-pressed':String(f===c),onclick:()=>{f=c;draw();}},c)));
-    const items=AKTIVITI.filter(a=>f==='Semua'||a.kat===f).sort((a,b)=>a.tarikh.localeCompare(b.tarikh));
+    const items=AKTIVITI.filter(a=>f==='Semua'||a.kat===f).sort((a,b)=>b.tarikh.localeCompare(a.tarikh));
     list.replaceChildren(...(items.length?items.map(eventRow):[h('p',null,'Tiada aktiviti dalam kategori ini.')]));
   }; draw();
-  return h('div',{class:'page'},h('h2',{class:'t'},'Aktiviti PUSPANITA'),h('p',{class:'lead'},'Senarai aktiviti akan datang. Ahli berdaftar diberi keutamaan.'),chips,list);
+  return h('div',{class:'page'},h('h2',{class:'t'},'Aktiviti PUSPANITA'),h('p',{class:'lead'},'Aktiviti PUSPANITA, yang terkini di atas. Aktiviti akan datang akan ditambah apabila diumumkan.'),chips,list);
 }
 function viewKeahlian(){
   return h('div',{class:'page'},h('h2',{class:'t'},'Keahlian PUSPANITA'),
@@ -491,8 +481,8 @@ function viewKeahlian(){
     h('div',{class:'actions'},h('a',{class:'btn',href:'#daftar'},'Daftar Ahli',ic('chev')),h('a',{class:'btn ghost',href:'#log-masuk'},'Semak status keahlian')));
 }
 function viewGaleri(){
-  const items=[['Senam Sihat 2026','Kesihatan'],['Bengkel Gubahan Bunga','Bengkel Kreativiti'],['Bakul Kasih Ramadan','Program Kebajikan'],['Santapan Hari Wanita','Santapan Wanita'],['Jalan Santai Keluarga','Kesihatan'],['Bengkel Batik','Bengkel Kreativiti']];
-  return h('div',{class:'page',style:'max-width:none'},h('h2',{class:'t'},'Galeri'),h('p',{class:'lead'},'Ruang untuk gambar aktiviti. Gantikan kotak ini dengan foto sebenar apabila tersedia.'),
+  const items=[['Santapan Wanita Supernova 2026','Santapan Wanita']];
+  return h('div',{class:'page',style:'max-width:none'},h('h2',{class:'t'},'Galeri'),h('p',{class:'lead'},'Foto aktiviti akan dimuat naik di sini.'),
     h('div',{class:'gallery'},items.map(([t,k])=>h('figure',null,art(k),h('figcaption',null,t)))));
 }
 function viewHebahan(){
@@ -593,7 +583,7 @@ function viewAkaun(){
     h('div',{class:'kad'},flowerSvg('flower-sm'),h('small',null,'Kad Ahli Digital'),h('h3',null,u.nama),
       h('dl',null,h('dt',null,'No. ahli'),h('dd',null,u.id),h('dt',null,'Kategori'),h('dd',null,u.kategori),h('dt',null,'E-mel'),h('dd',null,u.emel),h('dt',null,'Status'),h('dd',null,h('span',{class:'pill '+u.status},label)))),
     h('div',{class:'actions'},h('button',{class:'btn ghost',onclick:doLogout},ic('out'),'Log Keluar')),
-    u.status==='diluluskan' && h('div',{style:'margin-top:26px'},h('h3',{style:'color:var(--plum);margin-bottom:10px'},'Aktiviti akan datang'),h('div',{class:'list'},AKTIVITI.slice().sort((a,b)=>a.tarikh.localeCompare(b.tarikh)).slice(0,3).map(eventRow))));
+    u.status==='diluluskan' && h('div',{style:'margin-top:26px'},h('h3',{style:'color:var(--plum);margin-bottom:10px'},'Aktiviti akan datang'),akanDatang().length?h('div',{class:'list'},akanDatang().slice(0,3).map(eventRow)):h('p',{style:'color:var(--muted)'},'Belum ada aktiviti dijadualkan.')));
 }
 
 /* Admin */
